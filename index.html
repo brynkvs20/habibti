@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habibti! ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="bg-gradient"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="sparkles" id="sparkles"></div>
+  <div class="floating-hearts-bg" id="floating-hearts-bg"></div>
+
+  <!-- Music Control -->
+  <button class="music-btn" id="music-btn" aria-label="Toggle music">
+    <span class="music-icon music-playing">♫</span>
+    <span class="music-icon music-paused">♪</span>
+  </button>
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/music/romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Page Container -->
+  <main class="pages-container">
+
+    <!-- PAGE 1: Welcome -->
+    <section class="page page-active" id="page-1" data-page="1">
+      <div class="page-content welcome-content">
+        <h1 class="title-main animate-in">
+          <span class="glow-text">Hello Baby Stephanie!</span>
+          <span class="heart-pulse">❤️</span>
+        </h1>
+        <p class="subtitle animate-in delay-1">I made this little surprise just for you.</p>
+
+        <div class="couple-frame-wrapper animate-in delay-2">
+          <div class="floating-hearts-local" id="welcome-hearts"></div>
+          <div class="couple-frame">
+            <img src="assets/images/couple-main.jpg" alt="Our beautiful moment together" class="couple-img">
+            <div class="frame-glow"></div>
+          </div>
+        </div>
+
+        <button class="btn-romantic animate-in delay-3" data-next="2">
+          Open My Surprise
+          <span class="btn-shine"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Love Letter -->
+    <section class="page" id="page-2" data-page="2">
+      <div class="page-content letter-content">
+        <div class="letter-container">
+          <div class="rose-corner rose-tl">🌹</div>
+          <div class="rose-corner rose-tr">🌹</div>
+          <div class="rose-corner rose-bl">🌹</div>
+          <div class="rose-corner rose-br">🌹</div>
+
+          <div class="letter-paper">
+            <div class="letter-header">
+              <span class="letter-icon">💌</span>
+              <h2>A Letter For You</h2>
+            </div>
+            <div class="letter-body" id="typewriter-text"></div>
+            <div class="letter-signature hidden" id="letter-signature">
+              <p>Baby Bry <span class="heart-pulse">❤️</span></p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-romantic btn-next hidden" id="letter-next" data-next="3">
+          Next Page ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Memories Gallery -->
+    <section class="page page-gallery" id="page-3" data-page="3">
+      <div class="page-content gallery-content">
+        <h2 class="section-title animate-in">
+          Our Beautiful Memories Together <span class="heart-pulse">❤️</span>
+        </h2>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <div class="gallery-item" data-index="0">
+            <img src="assets/images/gallery-1.jpg" alt="Memory 1" loading="lazy">
+            <div class="gallery-overlay"><span>♥</span></div>
+          </div>
+          <div class="gallery-item tall" data-index="1">
+            <img src="assets/images/gallery-2.jpg" alt="Memory 2" loading="lazy">
+            <div class="gallery-overlay"><span>♥</span></div>
+          </div>
+          <div class="gallery-item" data-index="2">
+            <img src="assets/images/gallery-3.jpg" alt="Memory 3" loading="lazy">
+            <div class="gallery-overlay"><span>♥</span></div>
+          </div>
+          <div class="gallery-item wide" data-index="3">
+            <img src="assets/images/gallery-4.jpg" alt="Memory 4" loading="lazy">
+            <div class="gallery-overlay"><span>♥</span></div>
+          </div>
+          <div class="gallery-item" data-index="4">
+            <img src="assets/images/gallery-5.jpg" alt="Memory 5" loading="lazy">
+            <div class="gallery-overlay"><span>♥</span></div>
+          </div>
+          <div class="gallery-item tall" data-index="5">
+            <img src="assets/images/gallery-6.jpg" alt="Memory 6" loading="lazy">
+            <div class="gallery-overlay"><span>♥</span></div>
+          </div>
+        </div>
+
+        <button class="btn-romantic btn-next" data-next="4">
+          Next Page ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: Rose Bouquet -->
+    <section class="page" id="page-4" data-page="4">
+      <div class="page-content bouquet-content">
+        <div class="bouquet-scene" id="bouquet-scene" role="img" aria-label="Animated bouquet of red roses blooming">
+          <div class="bouquet-particles" id="bouquet-particles" aria-hidden="true"></div>
+          <div class="falling-rose-petals" id="falling-rose-petals" aria-hidden="true"></div>
+
+          <div class="bouquet-container rose-bouquet" id="bouquet">
+            <div class="stems">
+              <div class="stem stem-1"></div>
+              <div class="stem stem-2"></div>
+              <div class="stem stem-3"></div>
+              <div class="stem stem-4"></div>
+              <div class="stem stem-5"></div>
+            </div>
+            <div class="roses" aria-hidden="true">
+              <div class="rose rose-1" aria-label="Rose 1"><div class="rose-petals"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+              <div class="rose rose-2" aria-label="Rose 2"><div class="rose-petals"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+              <div class="rose rose-3" aria-label="Rose 3"><div class="rose-petals"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+              <div class="rose rose-4" aria-label="Rose 4"><div class="rose-petals"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+              <div class="rose rose-5" aria-label="Rose 5"><div class="rose-petals"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+              <div class="rose rose-6" aria-label="Rose 6"><div class="rose-petals"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+              <div class="rose rose-7" aria-label="Rose 7"><div class="rose-petals"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+            </div>
+            <div class="leaves">
+              <div class="leaf leaf-1"></div>
+              <div class="leaf leaf-2"></div>
+              <div class="leaf leaf-3"></div>
+              <div class="leaf leaf-4"></div>
+            </div>
+            <div class="ribbon"></div>
+          </div>
+
+          <div class="heartbeat-ring"></div>
+        </div>
+
+        <p class="bouquet-message animate-in" id="bouquet-message">
+          If I could give you roses every day, I would. 🌹
+        </p>
+
+        <button class="btn-romantic btn-next hidden" id="bouquet-next" data-next="5">
+          Next Page ➜
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Final Celebration -->
+    <section class="page" id="page-5" data-page="5">
+      <div class="page-content finale-content">
+        <div class="fireworks" id="fireworks"></div>
+        <div class="confetti-container" id="confetti"></div>
+
+        <div class="finale-frame-wrapper" id="finale-frame">
+          <div class="finale-frame">
+            <img src="assets/images/couple-final.jpg" alt="Us together forever" class="finale-img">
+            <div class="frame-glow frame-glow-intense"></div>
+          </div>
+        </div>
+
+        <h1 class="finale-title glow-text-intense">
+          <span class="finale-heart">❤️</span>
+          I LOVE YOU BABY ZY!
+          <span class="finale-heart">❤️</span>
+        </h1>
+
+        <div class="finale-subtitle">
+          <p>Thank you for being my happiness, my comfort, and my favorite person.</p>
+          <p class="finale-love">I love you today, tomorrow, and always.</p>
+        </div>
+
+        <button class="btn-romantic btn-finale" id="finale-btn">
+          I Love You ❤️
+          <span class="btn-shine"></span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">‹</button>
+    <img src="" alt="Memory preview" id="lightbox-img">
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">›</button>
+  </div>
+
+  <!-- Final Popup -->
+  <div class="popup-overlay" id="popup-overlay">
+    <div class="popup-content">
+      <div class="popup-hearts" id="popup-hearts"></div>
+      <h2 class="popup-title glow-text">Forever and Always ❤️</h2>
+      <p class="popup-subtitle">You are my forever baby</p>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
